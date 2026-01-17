@@ -1,16 +1,17 @@
 {
+  "extends": "./tsconfig.json", 
   "compilerOptions": {
+    "composite": true,
+    "types": ["vite/client"],
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES2022",
     "useDefineForClassFields": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": ["vite/client"],
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-
+    
     /* Bundler mode */
-    "include": ["src", "../backend/src/routes/orders.routes.ts"],
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -22,9 +23,11 @@
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
+    // "erasableSyntaxOnly": true, <--- Esta propiedad es inválida en las versiones modernas.
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "../backend/src/routes/orders.routes.ts"]
+  
+  // 🚨 CORRECTO: 'include' debe ir en el nivel superior y solo apuntar al frontend.
+  "include": ["src"]
 }

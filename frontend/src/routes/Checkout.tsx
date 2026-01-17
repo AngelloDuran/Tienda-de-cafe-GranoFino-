@@ -1,9 +1,8 @@
 import { useCart } from "../context/CartContext";
-import api from "../api/api";
 import { PayPalButtons } from "@paypal/react-paypal-js";
 import { Link } from "react-router-dom"; 
 export default function Checkout() {
-  const { cart, clearCart } = useCart();
+  const { cart, } = useCart();
 
   const total = cart.reduce(
     (sum, item) => sum + parseFloat(item.price.toString()) * item.quantity,
@@ -11,8 +10,7 @@ export default function Checkout() {
   );
 
 
-  const handleSuccessfulPayment = async (paymentMethod: string) => {
-  };
+const handleSuccessfulPayment = async (_paymentMethod: string) => {  };
 
   const onApprove = async (_data: any, actions: any) => {
     await actions.order?.capture();

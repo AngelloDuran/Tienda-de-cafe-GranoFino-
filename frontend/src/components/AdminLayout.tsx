@@ -1,10 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom"; // Importar 'Outlet'
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AdminLayout() { // 1. Quitar la propiedad { children }
   return (
     <div className="admin-layout-container">
       {/* Sidebar */}
@@ -12,6 +8,7 @@ export default function AdminLayout({
         <h2 className="admin-sidebar-title">☕ El Grano Fino</h2>
 
         <nav className="admin-sidebar-nav">
+          {/* Usar rutas relativas si es posible, aunque absolutas son seguras */}
           <Link to="/admin" className="admin-sidebar-link">
             📊 Dashboard
           </Link>
@@ -27,9 +24,11 @@ export default function AdminLayout({
         </nav>
       </aside>
 
-      {/* Contenido */}
+      {/* Contenido Principal */}
       <main className="admin-main-content">
-        {children}
+        {/* 2. <Outlet /> renderiza el componente que coincida con la ruta hija anidada 
+             (Dashboard, ProductsAdmin, OrdersAdmin o UserAdmin) */}
+        <Outlet /> 
       </main>
     </div>
   );

@@ -1,5 +1,4 @@
 import { createContext, useContext, useState } from "react";
-import api from "../api/api"; 
 
 type CartItem = {
   id: number;

@@ -6,7 +6,7 @@ import {
   type User,
 } from "../../api/users";
 // Importamos Trash2 para el botón de eliminar
-import { Users, User as UserIcon, Shield, Lock, Unlock, Mail, Loader2, ArrowLeftRight, Trash2 } from "lucide-react";
+import { Users, User as UserIcon, Shield, Lock, Unlock, Mail, Loader2, ArrowLeftRight,  } from "lucide-react";
 
 const ROLES = {
     USER: 'user',

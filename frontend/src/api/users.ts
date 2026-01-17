@@ -5,7 +5,7 @@ export interface User {
   name: string;
   email: string;
   role: "admin" | "user";
-  active: number;
+  active: boolean;
 }
 
 export const getUsers = () => api.get<User[]>("/users");
